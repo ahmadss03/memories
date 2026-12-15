@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#07020d"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14041f"><title>Our Memories</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@400;600;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* ===== EDIT YOUR TEXT in the CONFIG at the bottom of this file ===== */
+:root{--pink:#ff3d9a;--gold:#ffc857;--hf:'Poppins',system-ui,sans-serif;--sf:'Caveat','Segoe Script',cursive;--it:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#07020d;color:#fff;font-family:var(--hf)}
+.screen{overflow-y:auto;position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;text-align:center;background:radial-gradient(ellipse at 50% 25%,#3b0f4d,#16051f 60%,#07020d)}
+.screen.on{opacity:1;visibility:visible}
+.screen::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 80px 90px,#ffd6f0,transparent),radial-gradient(1.5px 1.5px at 130px 50px,#fff9,transparent),radial-gradient(1px 1px at 50px 140px,#fff,transparent);background-size:150px 170px;animation:tw 4s infinite alternate;pointer-events:none}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.screen>*{position:relative;max-width:460px;width:100%}
+.sm{font-family:var(--it);font-style:italic;color:#ffc4e4;font-size:16px}
+h1{font-size:clamp(34px,10vw,52px);font-weight:800;line-height:1.05;text-shadow:0 0 26px #ff9ad0;margin:10px 0}
+.hint{font-size:11px;letter-spacing:.22em;opacity:.7;text-transform:uppercase;margin-top:18px}
+#env{background:none;border:0;width:240px;margin:20px auto;cursor:pointer;animation:beat 1.6s infinite;filter:drop-shadow(0 0 28px #ff3d9a)}#env.open{animation:none}#env.open #flap{transform:rotateX(180deg)}#env.open #paper{transform:translateY(-50px);transition:transform .8s .5s}#env.open{transition:transform .9s 1.2s,opacity .9s 1.2s;transform:scale(1.4);opacity:0}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.btn{border:0;border-radius:99px;padding:14px 30px;font:600 16px var(--hf);color:#fff;background:linear-gradient(90deg,#ff3d9a,#ff8a5c);box-shadow:0 0 24px #ff3d9a99;cursor:pointer;width:auto!important;margin-top:18px}
+/* memory cards */
+#cards{display:flex;align-items:flex-start;gap:14px;justify-content:center;margin:22px 0 6px}
+.mem{flex:1;max-width:200px;border:1px solid #ff6fb8;border-radius:20px;background:#ffffff12;padding:22px 10px 16px;color:#fff;cursor:pointer;box-shadow:0 0 22px #ff3d9a55,inset 0 0 18px #ff3d9a22;animation:fl 3s ease-in-out infinite alternate;font-family:var(--hf)}
+.mem:nth-child(2){animation-delay:-1.5s}
+@keyframes fl{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-10px) rotate(1.5deg)}}
+.mem .e{font-size:44px;display:block;filter:drop-shadow(0 0 12px #ff3d9a)}
+.mem b{display:block;font-family:var(--sf);font-size:26px;color:var(--gold);margin:8px 0 2px}
+.mem small{font-size:12px;opacity:.8}
+.mem.seen{border-color:var(--gold)}.mem.seen .e::after{content:"✓";font-size:18px;color:var(--gold);margin-left:4px}
+.mem p{font-size:12.5px;line-height:1.45;margin-top:10px;color:#ffe3f1;font-family:var(--hf)}
+#cnt{font-size:13px;color:#ffc4e4;margin:10px 0}
+#fin{font-family:var(--sf);font-size:26px;color:var(--gold);margin-top:12px;line-height:1.2}
+.hide{display:none!important}
+/* player */
+#pl{position:fixed;inset:0;z-index:30;background:#000d;backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;visibility:hidden;transition:.4s;padding:16px}
+#pl.on{opacity:1;visibility:visible}
+#vw{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 0 50px #ff3d9acc;border:2px solid #ff6fb8;max-height:86vh;max-height:86dvh;max-width:96vw;background:#000}
+video{display:block;max-height:86vh;max-height:86dvh;max-width:96vw;background:#000}
+#cap{font-family:var(--sf);font-size:26px;color:#ffc4e4}
+#x{position:fixed;z-index:60;border:1px solid #fff6!important;top:max(12px,env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:18px;cursor:pointer}
+#bk{position:fixed;z-index:60;top:max(12px,env(safe-area-inset-top));left:12px;height:42px;padding:0 18px;border-radius:99px;border:1px solid #fff5;background:#000b;color:#fff;font:600 15px var(--hf);cursor:pointer}
+.hfl{position:fixed;bottom:-20px;font-size:20px;animation:rise 5s linear forwards;pointer-events:none;z-index:40}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+#pl{padding:8px;gap:6px}#x{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;width:28px!important;height:28px!important;font-size:12px!important;padding:0;display:flex;align-items:center;justify-content:center;z-index:5;background:#000a!important;border:1px solid #fff7!important;border-radius:50%}#cap{font-size:22px}</style></head><body>
+<section class="screen on" id="s1">
+ <p class="sm" id="t1"></p>
+ <button id="env" aria-label="Open the letter"><svg viewBox="0 0 200 150"><rect x="8" y="30" width="184" height="112" rx="10" fill="#ffd9e8"/><g id="paper"><rect x="30" y="12" width="140" height="100" rx="6" fill="#fff"/><path d="M100 70c-18-14-22-22-14-27 6-3 11 0 14 5 3-5 8-8 14-5 8 5 4 13-14 27z" fill="#ff3d9a"/></g><path d="M8 40l92 62 92-62v92a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10z" fill="#ff8ac4"/><g id="flap" style="transform-origin:100px 32px;transition:transform .7s"><path d="M8 32a10 10 0 0 1 10-2h164a10 10 0 0 1 10 2l-92 62z" fill="#ff5fae"/></g><circle cx="100" cy="82" r="13" fill="#d4147a"/><text x="100" y="88" text-anchor="middle" font-size="16" fill="#fff">♥</text></svg></button>
+ <h1 id="h1"></h1><p class="hint">tap the envelope</p>
+</section>
+<section class="screen" id="s2">
+ <p class="sm" id="t2"></p><h1 id="h2"></h1>
+ <div id="cards"></div><p id="cnt"></p>
+ <div id="end" class="hide"><p id="fin"></p><button class="btn" id="again">Watch again 💗</button></div>
+</section>
+<div id="pl"><div id="vw"><button id="x" aria-label="Back">✕</button><video id="v" playsinline controls></video></div><p id="cap"></p></div>
+<script>
+/* ===== CONFIG: change the words here ===== */
+const C={
+ intro:"I made something just for you…", title:"Our Memories",
+ pick:"Moments we created together", pickTitle:"Our little story 💗",
+ memories:[
+  {name:"Our Cute Moments",sub:"tap to play ▶",text:"The day we laughed till our cheeks hurt and I knew you were my favourite person.",caption:"The moment I fell a little more 💗"},
+  {name:"Our Memories",sub:"tap to play ▶",text:"Just you and me, no plan at all, and it still turned into one of my best days.",caption:"Forever my favourite moment 💖"}],
+ ending:"Two videos, but a million memories still to make together ❤️"
+};
+const B64=["v1.mp4","v2.mp4"],URLS=[];
+function vurl(i){return B64[i]}
+const VID=B64;
+const $=id=>document.getElementById(id),S=[$('s1'),$('s2')],v=$('v');
+$('t1').textContent=C.intro;$('h1').textContent=C.title;$('t2').textContent=C.pick;$('h2').textContent=C.pickTitle;$('fin').textContent=C.ending;
+let seen=new Set();
+function hearts(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='hfl';s.textContent=['❤️','💗','💖','✨'][i%4];s.style.left=Math.random()*90+'%';s.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),6500)}}
+function cnt(){$('cnt').textContent=seen.size+' of '+VID.length+' memories watched'}
+C.memories.forEach((m,i)=>{const b=document.createElement('button');b.className='mem';b.innerHTML=`<span class="e">${i?'💞':'💗'}</span><b>${m.name}</b><small>${m.sub}</small><p>${m.text}</p>`;
+ b.onclick=()=>{v.src=vurl(i);v.load();$('cap').textContent=m.caption;$('pl').classList.add('on');history.pushState({v:1},'');v.currentTime=0;v.play().catch(()=>{});seen.add(i);b.classList.add('seen');hearts(10)};$('cards').appendChild(b)});
+cnt();
+function closeP(){if(history.state&&history.state.v){history.back();return}doClose()}
+window.addEventListener('popstate',()=>{if($('pl').classList.contains('on'))doClose()});
+function doClose(){v.pause();$('pl').classList.remove('on');cnt();if(seen.size===VID.length){$('end').classList.remove('hide');hearts(30)}}
+$('x').onclick=closeP;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});v.onended=()=>hearts(20);
+$('pl').onclick=e=>{if(e.target===$('pl'))closeP()};
+$('env').onclick=()=>{if($('env').classList.contains('open'))return;$('env').classList.add('open');hearts(18);setTimeout(()=>{S[0].classList.remove('on');S[1].classList.add('on')},1700)};
+$('again').onclick=()=>{seen.clear();document.querySelectorAll('.mem').forEach(m=>m.classList.remove('seen'));$('end').classList.add('hide');cnt();S[1].classList.remove('on');S[0].classList.add('on')};
+</script></body></html>
